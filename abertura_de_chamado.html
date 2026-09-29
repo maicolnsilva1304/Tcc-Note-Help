@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="imagem/logo_.png" type="image/x-icon">
+    <title>NotE-Help - Abertura de Chamado</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos/abertura_de_chamado.css">
+</head>
+<body>
+
+    <header>
+        <img src="imagem/Linha-Esquerda.png" alt="" class="header-line">
+        <div class="header-text">
+            <h1 class="horizon-outline">Abertura de Chamado</h1>
+            <p class="header-subtitle">Registro Detalhado de Incidentes com Notebooks</p>
+        </div>
+        <img src="imagem/Linha-Direita.png" alt="" class="header-line">
+    </header>
+
+    <main>
+        <h2>1. Identificação do Equipamento</h2>
+        <div class="divider"></div>
+
+        <form action="selecione_o_problema.html" method="GET">
+            <div class="form-grid">
+                
+                <div class="form-group">
+                    <label for="codigo">Código do notebook</label>
+                    <input type="text" id="codigo" name="codigo" placeholder="Ex: 00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="serie">Número de Série (S/N)</label>
+                    <input type="text" id="serie" name="serie" placeholder="Ex: 00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="modelo">Marca / Modelo do Notebook</label>
+                    <div class="select-wrapper">
+                        <select id="modelo" name="modelo" required>
+                            <option value="" disabled selected>Selecione o modelo...</option>
+                            <option value="dell">Dell Inspiron</option>
+                            <option value="lenovo">Lenovo ThinkPad</option>
+                            <option value="hp">HP ProBook</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="origem">Origem / Armário de Carga</label>
+                    <div class="select-wrapper">
+                        <select id="origem" name="origem" required>
+                            <option value="" disabled selected>Selecione a origem...</option>
+                            <option value="armario_a">Armário de Carga A</option>
+                            <option value="armario_b">Armário de Carga B</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-proximo">Próximo</button>
+        </form>
+    </main>
+
+</body>
+</html>

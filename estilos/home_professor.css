@@ -15,7 +15,6 @@ html, body {
     align-items: center; 
 }
 
-/* --- HEADER --- */
 header {
     background-color: #004aad;
     width: 100%;
@@ -54,7 +53,6 @@ header img {
     text-shadow: 0 0 15px #004aad, 0 0 30px #ffffff;
 }
 
-/* --- MAIN CONTENT --- */
 main {
     display: flex;
     flex-direction: column;
@@ -77,7 +75,6 @@ main {
     font-family: 'Montserrat', sans-serif;
 }
 
-/* --- CARDS --- */
 .container-cards {
     display: flex;
     justify-content: center;
@@ -113,7 +110,6 @@ main {
     margin: 15px 0 0 0;
 }
 
-/* --- TABELA --- */
 .tabela-cabecalho {
     display: flex;
     width: 100%;
@@ -130,4 +126,40 @@ main {
     font-size: 15px;               
     letter-spacing: 0.5px;         
     text-align: left;              
+}
+
+/* ... Mantenha todo o seu CSS anterior aqui em cima e adicione as regras abaixo no final ... */
+
+/* Container para alinhar o botão no lado direito da tela */
+.container-acao {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: flex-end; /* Alinha o botão à direita */
+    margin-bottom: 25px; /* Espaço entre o botão e a tabela */
+    padding: 0 10px;
+}
+
+/* Estilização do Botão "Abertura de Chamado" */
+.btn-abertura {
+    background-color: #004aad; /* Mesmo azul dos cards */
+    color: #ffffff;
+    text-decoration: none; /* Remove o sublinhado do link */
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+/* Efeito ao passar o mouse */
+.btn-abertura:hover {
+    background-color: #003580; /* Azul um pouco mais escuro */
+}
+
+/* Efeito ao clicar */
+.btn-abertura:active {
+    transform: scale(0.98);
 }
