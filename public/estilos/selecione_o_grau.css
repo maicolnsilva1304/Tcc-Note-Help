@@ -1,0 +1,267 @@
+@import url('https://googleapis.com');
+@import url('https://googleapis.com');
+
+@font-face {
+    font-family: 'Olivare Base';
+    src: url('Olivare-Base.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0b132b; 
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    background-color: #004aad;
+    width: 100%;
+    height: 110px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+header img {
+    height: 100%;
+    width: auto;
+}
+
+.header-text {
+    text-align: center;
+    flex-grow: 1;
+}
+
+.header-text h1 {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 3.4rem; 
+    font-weight: 900; 
+    letter-spacing: -2px; 
+    color: #ffffff;
+    text-transform: none;
+    line-height: 1.1;
+}
+
+.header-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem;
+    margin-top: 8px; 
+    font-weight: 800; 
+    letter-spacing: -0.2px; 
+    color: #ffffff;
+}
+
+main {
+    width: 100%;
+    max-width: 1100px; 
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h2 {
+    font-family: 'Olivare Base', Arial, sans-serif;
+    font-size: 31.2px; 
+    font-weight: 900;  
+    letter-spacing: -1.5px; 
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 80px; 
+    
+    /* Configuração da linha esticada do título */
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 6px;
+    padding-left: 40px;  
+    padding-right: 40px;
+}
+
+.formulario-grau {
+    width: 100%;
+    max-width: 1050px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gravidade-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 50px;
+    margin-bottom: 60px;
+}
+
+.grau-box {
+    display: flex;
+    align-items: center;
+    background-color: #111a2e;
+    border: 1px solid #1c2a43;
+    border-radius: 8px;
+    padding: 25px 30px;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.grau-box:hover {
+    border-color: #0084ff;
+    background-color: #15223d;
+}
+
+.grau-box:has(input[type="radio"]:checked) {
+    border-color: #0084ff;
+    background-color: #15223d;
+}
+
+.grau-box input[type="radio"] {
+    display: none;
+}
+
+.status-circulo {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    margin-right: 18px;
+    flex-shrink: 0;
+}
+
+.verde { background-color: #00e676; }
+.amarelo { background-color: #ffca28; }
+.vermelho { background-color: #ff1744; }
+
+.grau-textos {
+    display: flex;
+    flex-direction: column;
+}
+
+.grau-titulo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.grau-subtitulo {
+    font-size: 14px;
+    color: #a4b3c6;
+    margin-top: 3px;
+}
+
+.descricao-secao {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 80px;
+}
+
+.descricao-secao label {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.barra-pesquisa-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.input-wrapper {
+    position: relative;
+    flex-grow: 1;
+}
+
+.input-wrapper input[type="text"] {
+    width: 100%;
+    background-color: #111a2e;
+    border: 1px solid #1c2a43;
+    border-radius: 10px;
+    padding: 16px 20px 16px 55px; /* 55px na esquerda abre espaço para a imagem da lupa */
+    color: #ffffff;
+    font-size: 1.2rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-wrapper input[type="text"]:focus {
+    border-color: #0084ff;
+}
+
+/* Centraliza a imagem da lupa dentro do input */
+.icone-lupa {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: auto;
+    pointer-events: none;
+}
+
+/* Controla o tamanho da imagem da câmera dentro do botão */
+.icone-img-camera {
+    width: 24px;
+    height: auto;
+}
+
+/* Estilo do botão quadrado da câmera */
+.btn-camera {
+    background-color: #111a2e;
+    border: 1px solid #1c2a43;
+    border-radius: 10px;
+    height: 56px; /* Mesma altura do input de texto */
+    width: 56px;  /* Quadrado perfeito */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-camera:hover {
+    background-color: #15223d;
+    border-color: #0084ff;
+}
+
+/* Estilo do botão azul Próximo */
+.btn-proximo {
+    background-color: #0084ff;
+    color: #ffffff;
+    border: none;
+    padding: 18px 120px; 
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 5px 15px rgba(0, 132, 255, 0.4);
+}
+
+.btn-proximo:hover {
+    background-color: #0066cc;
+}
+
+.btn-proximo:active {
+    transform: scale(0.98);
+}

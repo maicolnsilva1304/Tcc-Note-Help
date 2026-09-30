@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="imagem/logo_.png" type="image/x-icon">
+    <title>NotE-Help - Selecione o Problema</title>
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>  
+    <link href="https://googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos/selecione_o_problema.css">
+</head>
+<body>
+
+    <header>
+        <img src="imagem/Linha-Esquerda.png" alt="" class="header-line">
+        <div class="header-text">
+            <h1 class="horizon-outline">Selecione o problema</h1>
+        </div>
+        <img src="imagem/Linha-Direita.png" alt="" class="header-line">
+    </header>
+
+    <main>
+        <h2>2. Diagnóstico Visual e Periféricos</h2>
+        <div class="divider"></div>
+
+        <form action="#" method="POST">
+            <div class="problemas-grid">
+                
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="tela">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Tela Quebrada / Piscando</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="bateria">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Bateria não carrega / viciada</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="teclado">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Teclado / Trackpad Ruim</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="fonte">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Fonte Danificada</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="dobradica">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Dobradiça Quebrada / Torta</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="lentidao">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Lentidão / Memória cheia</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="outros" id="chk-outros">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Outros</span>
+                </label>
+            </div>
+
+            <div id="container-outros" class="campo-outros-escondido">
+                <textarea name="descricao_outros" id="txt-outros" placeholder="Descreva detalhadamente o problema que está ocorrendo..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-proximo">Próximo</button>
+        </form>
+    </main>
+
+    <script>
+        const checkboxOutros = document.getElementById('chk-outros');
+        const containerOutros = document.getElementById('container-outros');
+
+        checkboxOutros.addEventListener('change', function() {
+            if (this.checked) {
+                containerOutros.classList.add('mostrar');
+            
+                document.getElementById('txt-outros').focus(); 
+            } else {
+                containerOutros.classList.remove('mostrar');
+            }
+        });
+    </script>
+</body>
+</html>
