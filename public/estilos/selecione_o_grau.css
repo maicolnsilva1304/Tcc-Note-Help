@@ -1,6 +1,3 @@
-@import url('https://googleapis.com');
-@import url('https://googleapis.com');
-
 @font-face {
     font-family: 'Olivare Base';
     src: url('Olivare-Base.ttf') format('truetype');
@@ -16,7 +13,7 @@
 }
 
 body {
-    background-color: #0b132b; 
+    background-color: #0b132b;
     color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -25,6 +22,7 @@ body {
     overflow-x: hidden;
 }
 
+/* Cabeçalho */
 header {
     background-color: #004aad;
     width: 100%;
@@ -37,7 +35,7 @@ header {
     overflow: hidden;
 }
 
-header img {
+header img.header-line {
     height: 100%;
     width: auto;
 }
@@ -49,49 +47,22 @@ header img {
 
 .header-text h1 {
     font-family: 'Arial Black', Impact, sans-serif;
-    font-size: 3.4rem; 
-    font-weight: 900; 
-    letter-spacing: -2px; 
+    font-size: 3.4rem;
+    font-weight: 900;
+    letter-spacing: -2px;
     color: #ffffff;
     text-transform: none;
     line-height: 1.1;
 }
 
-.header-subtitle {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.15rem;
-    margin-top: 8px; 
-    font-weight: 800; 
-    letter-spacing: -0.2px; 
-    color: #ffffff;
-}
-
+/* Conteúdo principal */
 main {
     width: 100%;
-    max-width: 1100px; 
+    max-width: 1100px;
     padding: 60px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-h2 {
-    font-family: 'Olivare Base', Arial, sans-serif;
-    font-size: 31.2px; 
-    font-weight: 900;  
-    letter-spacing: -1.5px; 
-    text-align: center;
-    color: #ffffff;
-    margin-bottom: 80px; 
-    
-    /* Configuração da linha esticada do título */
-    width: max-content;
-    margin-left: auto;
-    margin-right: auto;
-    border-bottom: 2px solid #ffffff;
-    padding-bottom: 6px;
-    padding-left: 40px;  
-    padding-right: 40px;
 }
 
 .formulario-grau {
@@ -102,10 +73,29 @@ h2 {
     align-items: center;
 }
 
+h2 {
+    font-family: 'Olivare Base', Arial, sans-serif;
+    font-size: 31.2px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 80px;
+    width: max-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 6px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+/* Opções de gravidade */
 .gravidade-grid {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 50px;
     margin-bottom: 60px;
 }
@@ -132,7 +122,14 @@ h2 {
 }
 
 .grau-box input[type="radio"] {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.grau-box:focus-within {
+    outline: 2px solid #0084ff;
+    outline-offset: 3px;
 }
 
 .status-circulo {
@@ -143,9 +140,17 @@ h2 {
     flex-shrink: 0;
 }
 
-.verde { background-color: #00e676; }
-.amarelo { background-color: #ffca28; }
-.vermelho { background-color: #ff1744; }
+.verde {
+    background-color: #00e676;
+}
+
+.amarelo {
+    background-color: #ffca28;
+}
+
+.vermelho {
+    background-color: #ff1744;
+}
 
 .grau-textos {
     display: flex;
@@ -165,6 +170,7 @@ h2 {
     margin-top: 3px;
 }
 
+/* Descrição do problema */
 .descricao-secao {
     width: 100%;
     display: flex;
@@ -172,7 +178,7 @@ h2 {
     margin-bottom: 80px;
 }
 
-.descricao-secao label {
+.descricao-secao > label {
     font-family: 'Segoe UI', sans-serif;
     font-size: 22px;
     font-weight: bold;
@@ -189,6 +195,7 @@ h2 {
 .input-wrapper {
     position: relative;
     flex-grow: 1;
+    min-width: 0;
 }
 
 .input-wrapper input[type="text"] {
@@ -207,6 +214,10 @@ h2 {
     border-color: #0084ff;
 }
 
+.input-wrapper input::placeholder {
+    color: #718096;
+}
+
 .icone-lupa {
     position: absolute;
     left: 20px;
@@ -223,11 +234,11 @@ h2 {
 }
 
 .btn-camera {
-    background-color: #111a2e;
+  background-color: #111a2e;
     border: 1px solid #1c2a43;
     border-radius: 10px;
-    height: 56px; /* Mesma altura do input de texto */
-    width: 56px;  /* Quadrado perfeito */
+    height: 56px;
+    width: 56px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -241,11 +252,67 @@ h2 {
     border-color: #0084ff;
 }
 
+/* Pré-visualização da foto */
+#preview-foto-container {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    background-color: #111a2e;
+    border: 1px solid #1c2a43;
+    border-radius: 10px;
+}
+
+#preview-foto-container[hidden] {
+    display: none;
+}
+
+#preview-foto {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    margin: 0 auto 15px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.acoes-foto {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#nome-foto {
+    color: #a4b3c6;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    flex: 1;
+}
+
+#trocar-foto,
+#remover-foto {
+    padding: 10px 14px;
+    color: #ffffff;
+    background-color: #15223d;
+    border: 1px solid #31425f;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#trocar-foto:hover {
+    background-color: #0084ff;
+}
+
+#remover-foto:hover {
+    background-color: #c62845;
+}
+
+/* Botão Próximo */
 .btn-proximo {
     background-color: #0084ff;
     color: #ffffff;
     border: none;
-    padding: 18px 120px; 
+    padding: 18px 120px;
     font-size: 1.3rem;
     font-weight: bold;
     border-radius: 30px;
@@ -260,4 +327,95 @@ h2 {
 
 .btn-proximo:active {
     transform: scale(0.98);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .gravidade-grid {
+        column-gap: 15px;
+    }
+
+    .grau-box {
+        padding: 20px 15px;
+    }
+
+    .grau-titulo {
+        font-size: 21px;
+    }
+
+    .status-circulo {
+        margin-right: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        height: 85px;
+    }
+
+    .header-text h1 {
+        font-size: 2rem;
+        letter-spacing: -1px;
+    }
+
+    main {
+        padding: 40px 16px;
+    }
+
+    h2 {
+        font-size: 23px;
+        padding-left: 10px;
+        padding-right: 10px;
+        margin-bottom: 45px;
+    }
+
+    .gravidade-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    .grau-box {
+        padding: 18px 20px;
+    }
+
+    .descricao-secao {
+        margin-bottom: 50px;
+    }
+
+    .descricao-secao > label {
+        font-size: 19px;
+    }
+
+    .barra-pesquisa-container {
+        gap: 10px;
+    }
+
+    .input-wrapper input[type="text"] {
+        font-size: 1rem;
+        padding: 15px 12px 15px 42px;
+    }
+
+    .icone-lupa {
+        left: 13px;
+        width: 19px;
+    }
+
+    .btn-camera {
+        width: 50px;
+        height: 52px;
+    }
+
+    .btn-proximo {
+        width: 100%;
+        padding: 16px 20px;
+    }
+
+    .acoes-foto {
+        align-items: stretch;
+    }
+
+    #nome-foto {
+        flex-basis: 100%;
+    }
 }

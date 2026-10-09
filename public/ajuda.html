@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Central de Ajuda | NOTE-HELP</title>
+
+    <link rel="stylesheet" href="estilos/ajuda.css">
+    <link rel="shortcut icon" href="imagem/logo_.png" type="image/x-icon">
+
+    <script src="scripts/ajuda.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <img src="imagem/Linha-Esquerda.png" alt="" aria-hidden="true">
+
+        <div class="header-text">
+            <h1 class="horizon-outline">NOTE-HELP</h1>
+        </div>
+
+        <img src="imagem/Linha-Direita.png" alt="" aria-hidden="true">
+    </header>
+
+    <main class="container-central">
+
+        <section class="card-ajuda">
+
+            <a href="inicio.html" class="link-voltar">
+                &#8592; Voltar ao login
+            </a>
+
+            <div class="introducao">
+                <div class="icone-suporte" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <path d="M32 5 55 17v17c0 13-9 21-23 26C18 55 9 47 9 34V17L32 5Z"/>
+                        <path d="m22 32 7 7 14-15"/>
+                    </svg>
+                </div>
+
+                <h2>Central de Ajuda</h2>
+
+                <p class="subtitulo">
+                    Identificador de Máquinas com Defeito
+                </p>
+
+                <p class="descricao">
+                    Se você está enfrentando algum problema,
+                    selecione uma das opções abaixo.
+                </p>
+            </div>
+
+            <div class="lista-ajuda" id="listaAjuda">
+
+                <button class="opcao-ajuda" type="button"
+                        data-secao="login">
+
+                    <span class="icone-opcao" aria-hidden="true">
+                        <svg viewBox="0 0 48 48">
+                            <rect x="8" y="5" width="32" height="38" rx="5"/>
+                            <circle cx="24" cy="17" r="5"/>
+                            <path d="M15 33c1-6 5-8 9-8s8 2 9 8"/>
+                        </svg>
+                    </span>
+
+                    <span class="texto-opcao">
+                        <strong>Problemas com login e senha</strong>
+                        <small>Não consegue acessar sua conta?</small>
+                    </span>
+
+                    <span class="seta" aria-hidden="true">&#8250;</span>
+                </button>
+
+                <button class="opcao-ajuda" type="button"
+                        data-secao="identificador">
+
+                    <span class="icone-opcao" aria-hidden="true">
+                        <svg viewBox="0 0 48 48">
+                            <rect x="5" y="7" width="38" height="27" rx="3"/>
+                            <path d="M17 41h14M24 34v7"/>
+                            <path d="M12 15h4m4 0h2m4 0h6M12 21h6m4 0h2m4 0h8"/>
+                        </svg>
+                    </span>
+
+                    <span class="texto-opcao">
+                        <strong>Identificador da máquina</strong>
+                        <small>Problemas com o ID do equipamento?</small>
+                    </span>
+
+                    <span class="seta" aria-hidden="true">&#8250;</span>
+                </button>
+
+                <button class="opcao-ajuda" type="button"
+                        data-secao="contato">
+
+                    <span class="icone-opcao" aria-hidden="true">
+                        <svg viewBox="0 0 48 48">
+                            <rect x="5" y="9" width="38" height="29" rx="4"/>
+                            <path d="m7 13 17 13 17-13"/>
+                        </svg>
+                    </span>
+
+                    <span class="texto-opcao">
+                        <strong>Contato com o suporte</strong>
+                        <small>Precisa falar com nossa equipe?</small>
+                    </span>
+
+                    <span class="seta" aria-hidden="true">&#8250;</span>
+                </button>
+
+            </div>
+
+            <!-- SEÇÃO: LOGIN E SENHA -->
+
+            <section class="secao-detalhe" id="login" hidden>
+
+                <h3>Problemas com login e senha</h3>
+
+                <p class="texto-explicativo">
+                    Confira algumas orientações para recuperar seu acesso.
+                </p>
+
+                <div class="orientacao">
+                    <strong>01. Confira seu identificador</strong>
+                    <p>
+                        Verifique se o ID informado está correto e
+                        corresponde ao cadastro utilizado no sistema.
+                    </p>
+                </div>
+
+                <div class="orientacao">
+                    <strong>02. Confira sua senha</strong>
+                    <p>
+                        Observe possíveis erros de digitação e confira
+                        se o teclado está configurado corretamente.
+                    </p>
+                </div>
+
+                <div class="orientacao">
+                    <strong>03. Ainda não conseguiu entrar?</strong>
+                    <p>
+                        Entre em contato com o responsável pelo sistema
+                        para verificar seu acesso.
+                    </p>
+                </div>
+
+                <button class="btn-acao" type="button"
+                        data-ir-contato="login">
+                    Solicitar ajuda
+                </button>
+
+            </section>
+
+            <!-- SEÇÃO: IDENTIFICADOR -->
+
+            <section class="secao-detalhe" id="identificador" hidden>
+
+                <h3>Identificador da máquina</h3>
+
+                <p class="texto-explicativo">
+                    Se o sistema não reconhecer o identificador,
+                    siga estas orientações.
+                </p>
+
+                <div class="orientacao">
+                    <strong>01. Verifique o ID</strong>
+                    <p>
+                        Confira se o identificador digitado é o mesmo
+                        informado para o equipamento.
+                    </p>
+                </div>
+
+                <div class="orientacao">
+                    <strong>02. Confira o cadastro</strong>
+                    <p>
+                        O equipamento pode precisar de cadastro ou
+                        atualização pelo responsável pelo sistema.
+                    </p>
+                </div>
+
+                <div class="orientacao">
+                    <strong>03. O erro continua?</strong>
+                    <p>
+                        Envie uma solicitação ao suporte explicando
+                        a mensagem apresentada pelo sistema.
+                    </p>
+                </div>
+
+                <button class="btn-acao" type="button"
+                        data-ir-contato="identificador">
+                    Informar problema com o ID
+                </button>
+
+            </section>
+
+            <!-- SEÇÃO: CONTATO -->
+
+            <section class="secao-detalhe" id="contato" hidden>
+
+                <h3>Contato com o suporte</h3>
+
+                <p class="texto-explicativo">
+                    Preencha os dados abaixo para preparar sua solicitação.
+                </p>
+
+                <form id="formSuporte">
+
+                    <div class="grupo-campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="nome"
+                               placeholder="Digite seu nome"
+                               maxlength="100" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="email">E-mail para contato</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="seuemail@exemplo.com"
+                               maxlength="254" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="assunto">Tipo de problema</label>
+                        <select id="assunto" name="assunto" required>
+                            <option value="">Selecione uma opção</option>
+                            <option value="login">Login ou senha</option>
+                            <option value="identificador">
+                                Identificador da máquina
+                            </option>
+                            <option value="outro">Outro problema</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="mensagem">Descrição do problema</label>
+                        <textarea id="mensagem" name="mensagem"
+                                  rows="5" minlength="10" maxlength="2000"
+                                  placeholder="Explique o que aconteceu..."
+                                  required></textarea>
+                    </div>
+
+                    <p class="aviso">
+                        Por segurança, não informe sua senha neste formulário.
+                    </p>
+
+                    <button class="btn-acao" type="submit">
+                        Preparar solicitação
+                    </button>
+
+                    <p id="statusFormulario" role="status"
+                       aria-live="polite"></p>
+
+                    <button id="btnCopiar" class="btn-copiar"
+                            type="button" hidden>
+                        Copiar solicitação
+                    </button>
+
+                    <textarea id="resultadoSolicitacao"
+                              class="resultado-solicitacao"
+                              aria-label="Solicitação preparada"
+                              readonly hidden></textarea>
+
+                </form>
+
+            </section>
+
+            <div class="navegacao-detalhe" id="navegacaoDetalhe" hidden>
+                <button class="link-voltar-detalhe" id="btnVoltar"
+                        type="button">
+                    &#8592; Voltar às opções de ajuda
+                </button>
+            </div>
+
+            <footer class="rodape-ajuda">
+                <span class="ponto-status"></span>
+                NOTE-HELP &middot; Central de suporte
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
