@@ -196,7 +196,7 @@ h2 {
     background-color: #111a2e;
     border: 1px solid #1c2a43;
     border-radius: 10px;
-    padding: 16px 20px 16px 55px; /* 55px na esquerda abre espaço para a imagem da lupa */
+    padding: 16px 20px 16px 55px;
     color: #ffffff;
     font-size: 1.2rem;
     outline: none;
@@ -207,7 +207,6 @@ h2 {
     border-color: #0084ff;
 }
 
-/* Centraliza a imagem da lupa dentro do input */
 .icone-lupa {
     position: absolute;
     left: 20px;
@@ -218,13 +217,11 @@ h2 {
     pointer-events: none;
 }
 
-/* Controla o tamanho da imagem da câmera dentro do botão */
 .icone-img-camera {
     width: 24px;
     height: auto;
 }
 
-/* Estilo do botão quadrado da câmera */
 .btn-camera {
     background-color: #111a2e;
     border: 1px solid #1c2a43;
@@ -244,7 +241,6 @@ h2 {
     border-color: #0084ff;
 }
 
-/* Estilo do botão azul Próximo */
 .btn-proximo {
     background-color: #0084ff;
     color: #ffffff;

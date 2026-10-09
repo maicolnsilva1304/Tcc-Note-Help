@@ -11,6 +11,7 @@
     <link href="https://googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="estilos/selecione_o_problema.css">
+
 </head>
 <body>
 
@@ -26,7 +27,8 @@
         <h2>2. Diagnóstico Visual e Periféricos</h2>
         <div class="divider"></div>
 
-        <form action="#" method="POST">
+        <!-- ID adicionado ao formulário para gerenciamento do JavaScript -->
+        <form id="form-problemas" action="selecione_o_grau.html" method="GET">
             <div class="problemas-grid">
                 
                 <label class="opcao-box">
@@ -73,7 +75,8 @@
             </div>
 
             <div id="container-outros" class="campo-outros-escondido">
-                <textarea name="descricao_outros" id="txt-outros" placeholder="Descreva detalhadamente o problema que está ocorrendo..."></textarea>
+      
+                <textarea name="descricao_outros" id="txt-outros" minlength="10" placeholder="Descreva detalhadamente o problema que está ocorrendo..."></textarea>
             </div>
 
             <button type="submit" class="btn-proximo">Próximo</button>
@@ -81,16 +84,30 @@
     </main>
 
     <script>
+        const form = document.getElementById('form-problemas');
         const checkboxOutros = document.getElementById('chk-outros');
         const containerOutros = document.getElementById('container-outros');
+        const txtOutros = document.getElementById('txt-outros');
 
         checkboxOutros.addEventListener('change', function() {
             if (this.checked) {
                 containerOutros.classList.add('mostrar');
-            
-                document.getElementById('txt-outros').focus(); 
+                txtOutros.required = true; 
+                txtOutros.focus(); 
             } else {
                 containerOutros.classList.remove('mostrar');
+                txtOutros.required = false; 
+                txtOutros.value = ""; 
+            }
+        });
+
+        form.addEventListener('submit', function(event) {
+
+            const checkboxesMarcados = document.querySelectorAll('input[name="problema"]:checked');
+            
+            if (checkboxesMarcados.length === 0) {
+                event.preventDefault(); 
+                alert('Por favor, selecione pelo menos uma opção de problema antes de continuar!');
             }
         });
     </script>

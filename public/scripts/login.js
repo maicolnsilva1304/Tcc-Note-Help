@@ -30,7 +30,7 @@ function login(){
         let usuarioEncontrado = usuarios[email];
         if (usuarioEncontrado.senha === senha) {
             if (usuarioEncontrado.tipo === "gestão") {
-                window.location.href = "home_gestao.html";
+                window.location.href = "home_professor.html";
             } else if (usuarioEncontrado.tipo === "professor") {
                 window.location.href = "home_professor.html";
             } else {

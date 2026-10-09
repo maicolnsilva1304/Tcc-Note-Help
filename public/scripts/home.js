@@ -1,6 +1,5 @@
 const tabela = document.getElementById("tabela-corpo");
 
-// Função auxiliar para definir a classe CSS correta baseada no status que vem do banco
 function obterClasseStatus(status) {
     if (!status) return "pendente";
     
@@ -11,14 +10,13 @@ function obterClasseStatus(status) {
     if (statusLimpo.includes("manutencao") || statusLimpo.includes("manutenção")) return "manutencao";
     if (statusLimpo.includes("indisponivel") || statusLimpo.includes("indisponível")) return "indisponivel";
     
-    return "pendente"; // Classe padrão caso venha algo diferente
+    return "pendente"; 
 }
 
 async function carregarEquipamentos() {
     try {
         const resposta = await fetch("/api/equipamentos");
         
-        // Se a resposta do servidor não for OK (ex: erro 500), avisa no console
         if (!resposta.ok) {
             throw new Error(`Erro no servidor: ${resposta.status}`);
         }
@@ -27,7 +25,7 @@ async function carregarEquipamentos() {
         
         tabela.innerHTML = ""; 
 
-        // Se o banco de dados estiver vazio
+
         if (equipamentos.length === 0) {
             tabela.innerHTML = `<tr><td colspan="6" style="text-align:center;">Nenhum equipamento encontrado.</td></tr>`;
             return;
@@ -36,7 +34,7 @@ async function carregarEquipamentos() {
         equipamentos.forEach(equipamento => {
             const linha = document.createElement("tr");
             
-            // Pega a classe CSS correspondente (ex: 'disponivel', 'em-uso', etc.)
+
             const classeStatus = obterClasseStatus(equipamento.status);
             const textoStatus = equipamento.status || 'Pendente';
             
@@ -57,5 +55,4 @@ async function carregarEquipamentos() {
     }
 }
 
-// Executa a função assim que a página carrega
 document.addEventListener("DOMContentLoaded", carregarEquipamentos);
