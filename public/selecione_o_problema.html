@@ -6,12 +6,20 @@
     <link rel="shortcut icon" href="imagem/logo_.png" type="image/x-icon">
     <title>NotE-Help - Selecione o Problema</title>
 
+<<<<<<< HEAD
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="estilos/selecione_o_problema.css">
     <link rel="stylesheet" href="estilos/adicionais.css">
+=======
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>  
+    <link href="https://googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos/selecione_o_problema.css">
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
 
 </head>
 <body>
@@ -29,6 +37,7 @@
         <div class="divider"></div>
 
         <!-- ID adicionado ao formulário para gerenciamento do JavaScript -->
+<<<<<<< HEAD
         <form id="form-problemas">
             <p id="resumo-diagnostico" class="texto-dica" aria-live="polite"></p>
             <fieldset class="seletor-modo" id="modo-diagnostico">
@@ -37,6 +46,9 @@
                 <label><input type="radio" name="modo" value="diferentes"> Não, problemas diferentes</label>
             </fieldset>
             <div id="diagnostico-comum" class="largura-total">
+=======
+        <form id="form-problemas" action="selecione_o_grau.html" method="GET">
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
             <div class="problemas-grid">
                 
                 <label class="opcao-box">
@@ -87,14 +99,48 @@
                 <textarea name="descricao_outros" id="txt-outros" minlength="10" placeholder="Descreva detalhadamente o problema que está ocorrendo..."></textarea>
             </div>
 
+<<<<<<< HEAD
             </div>
             <div id="diagnosticos-individuais" class="largura-total" hidden></div>
             <p id="aviso-problemas" class="aviso-erro" role="alert"></p>
+=======
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
             <button type="submit" class="btn-proximo">Próximo</button>
         </form>
     </main>
 
+<<<<<<< HEAD
     <script src="scripts/api.js"></script>
     <script src="scripts/etapa2.js"></script>
+=======
+    <script>
+        const form = document.getElementById('form-problemas');
+        const checkboxOutros = document.getElementById('chk-outros');
+        const containerOutros = document.getElementById('container-outros');
+        const txtOutros = document.getElementById('txt-outros');
+
+        checkboxOutros.addEventListener('change', function() {
+            if (this.checked) {
+                containerOutros.classList.add('mostrar');
+                txtOutros.required = true; 
+                txtOutros.focus(); 
+            } else {
+                containerOutros.classList.remove('mostrar');
+                txtOutros.required = false; 
+                txtOutros.value = ""; 
+            }
+        });
+
+        form.addEventListener('submit', function(event) {
+
+            const checkboxesMarcados = document.querySelectorAll('input[name="problema"]:checked');
+            
+            if (checkboxesMarcados.length === 0) {
+                event.preventDefault(); 
+                alert('Por favor, selecione pelo menos uma opção de problema antes de continuar!');
+            }
+        });
+    </script>
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
 </body>
 </html>

@@ -62,6 +62,7 @@ document.querySelectorAll("[data-ir-contato]").forEach((botao) => {
 
 btnVoltar.addEventListener("click", voltarOpcoes);
 
+<<<<<<< HEAD
 formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     if (!formulario.reportValidity()) return;
@@ -84,6 +85,53 @@ formulario.addEventListener("submit", async (evento) => {
         statusFormulario.textContent='Solicitação registrada no sistema. Protocolo: '+resposta.protocolo+'. A gestão poderá consultá-la.';
     } catch(e) {statusFormulario.textContent=e.message;}
     finally {botao.disabled=false;}
+=======
+formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    if (!formulario.reportValidity()) {
+        return;
+    }
+
+    const dados = new FormData(formulario);
+
+    const nome = String(dados.get("nome") || "").trim();
+    const email = String(dados.get("email") || "").trim();
+    const mensagem = String(dados.get("mensagem") || "").trim();
+
+    const opcaoSelecionada =
+        campoAssunto.options[campoAssunto.selectedIndex];
+
+    const assunto = opcaoSelecionada.textContent.trim();
+
+    if (!nome || !email || mensagem.length < 10) {
+        statusFormulario.textContent =
+            "Confira os campos e descreva o problema com pelo menos 10 caracteres.";
+        return;
+    }
+
+    const protocolo =
+        "NH-" + Date.now().toString(36).toUpperCase();
+
+    textoParaCopiar = [
+        "SOLICITAÇÃO DE SUPORTE - NOTE-HELP",
+        "Protocolo local: " + protocolo,
+        "Nome: " + nome,
+        "E-mail: " + email,
+        "Assunto: " + assunto,
+        "",
+        "Descrição do problema:",
+        mensagem
+    ].join("\n");
+
+    resultadoSolicitacao.value = textoParaCopiar;
+    resultadoSolicitacao.hidden = false;
+    btnCopiar.hidden = false;
+
+    statusFormulario.textContent =
+        "Solicitação preparada com sucesso! Ela ainda não foi enviada ao suporte. " +
+        "Protocolo local: " + protocolo;
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
 });
 
 btnCopiar.addEventListener("click", async () => {

@@ -11,7 +11,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="estilos/abertura_de_chamado.css">
+<<<<<<< HEAD
     <link rel="stylesheet" href="estilos/adicionais.css">
+=======
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
 </head>
 <body>
 
@@ -28,6 +31,7 @@
         <h2>1. Identificação do Equipamento</h2>
         <div class="divider"></div>
 
+<<<<<<< HEAD
         <form id="form-identificacao">
             <fieldset class="seletor-modo" aria-label="Quantidade de equipamentos">
                 <legend>Como deseja abrir o chamado?</legend>
@@ -45,6 +49,19 @@
                 <div class="form-group">
                     <label for="serie">Número de Série (S/N)</label>
                     <input type="text" id="serie" name="serie" placeholder="Número de série oficial" maxlength="120" required>
+=======
+        <form action="selecione_o_problema.html" method="GET">
+            <div class="form-grid">
+                
+                <div class="form-group">
+                    <label for="codigo">Código do notebook</label>
+                    <input type="text" id="codigo" name="codigo" placeholder="Ex: 00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="serie">Número de Série (S/N)</label>
+                    <input type="text" id="serie" name="serie" placeholder="Ex: 00" required>
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
                 </div>
 
                 <div class="form-group">
@@ -52,11 +69,18 @@
                     <div class="select-wrapper">
                         <select id="modelo" name="modelo" required>
                             <option value="" disabled selected>Selecione o modelo...</option>
+<<<<<<< HEAD
 
+=======
+                            <option value="dell">Positivo</option>
+                            <option value="lenovo">Samsung</option>
+                            <option value="hp">ThinkVision / Pc</option>
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
                         </select>
                     </div>
                 </div>
 
+<<<<<<< HEAD
 
             </div>
 
@@ -74,11 +98,33 @@
             </section>
             <p id="ajuda-equipamento" class="texto-dica">Informe o código de um equipamento já cadastrado.</p>
             <p id="aviso-identificacao" class="aviso-erro" role="alert"></p>
+=======
+                <div class="form-group">
+                    <label for="origem">Origem / Armário de Carga</label>
+                    <div class="select-wrapper">
+                        <select id="origem" name="origem" required>
+                            <option value="" disabled selected>Selecione a origem...</option>
+                            <option value="armario_a">Armário de Carga 1</option>
+                            <option value="armario_b">Armário de Carga 2</option>
+                            <option value="armario_b">Armário de Carga 3</option>
+                            <option value="armario_b">Armário de Carga 4</option>
+                            <option value="armario_b">Armário de Carga 5</option>
+                            <option value="armario_b">Computador</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
             <button type="submit" class="btn-proximo">Próximo</button>
         </form>
     </main>
 
+<<<<<<< HEAD
     <script src="scripts/api.js"></script>
     <script src="scripts/etapa1.js"></script>
+=======
+>>>>>>> 08de1857720885df90f6176afb3680454fa6c532
 </body>
 </html>
