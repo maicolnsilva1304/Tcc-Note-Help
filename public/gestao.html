@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>NotE-Help · Gestão</title><link rel="icon" href="imagem/logo_.png">
+ <link rel="stylesheet" href="estilos/home_professor.css"><link rel="stylesheet" href="estilos/adicionais.css">
+</head>
+<body>
+<header><img src="imagem/Linha-Esquerda.png" alt=""><div class="header-text"><h1 class="horizon-outline">NOTE-HELP</h1></div><img src="imagem/Linha-Direita.png" alt=""></header>
+<nav class="barra-navegacao" aria-label="Menu principal"><span id="usuario-logado"></span><a href="home_professor.html">Painel</a><a href="historico.html">Histórico de uso</a><a href="gestao.html" aria-current="page">Gestão</a><button id="botao-sair" type="button">Sair</button></nav>
+<main class="pagina-adm pagina-gestao">
+ <h2>Gestão de equipamentos e chamados</h2>
+ <p class="intro-gestao">Cadastre os recursos da escola e acompanhe os chamados em um só lugar.</p>
+
+ <section class="bloco bloco-gestao" id="carrinhos">
+  <div class="cabecalho-gestao"><div><h3>Carrinhos</h3><p>Quantidade calculada automaticamente pelos notebooks vinculados.</p></div><button type="button" class="botao-principal btn-novo" id="abrir-novo-carrinho" aria-expanded="false" aria-controls="novo-carrinho">+ Novo carrinho</button></div>
+  <details id="novo-carrinho" class="painel-edicao" hidden><summary>Cadastrar carrinho</summary>
+   <form id="form-carrinho" class="form-adm">
+    <label>Código do carrinho<input name="codigo" maxlength="60" required placeholder="Código do patrimônio"></label>
+    <label>Nome do carrinho<input name="nome" maxlength="160" required placeholder="Identificação"></label>
+    <label>Capacidade máxima (opcional)<input name="capacidade" type="number" min="1" max="200" placeholder="Sem limite"></label>
+    <button type="submit" class="botao-principal">Cadastrar</button>
+   </form>
+  </details>
+  <p id="aviso-carrinhos" class="mensagem-operacao" role="status" aria-live="polite"></p>
+  <div class="tabela-rolagem"><table class="tabela-estilizada tabela-gerenciamento"><thead><tr><th>CARRINHO</th><th>NOTEBOOKS</th><th>DISPONÍVEIS</th><th>MANUTENÇÃO</th><th>SITUAÇÃO</th><th>AÇÕES</th></tr></thead><tbody id="tabela-carrinhos-gestao"></tbody></table></div>
+  <details id="painel-editar-carrinho" class="painel-edicao" hidden><summary id="titulo-editar-carrinho">Editar carrinho</summary>
+   <form class="form-adm" id="form-editar-carrinho"><input type="hidden" id="editar-carrinho-id">
+    <label>Nome<input id="editar-carrinho-nome" maxlength="160" required></label>
+    <label>Capacidade máxima<input id="editar-carrinho-capacidade" type="number" min="1" max="200" placeholder="Sem limite"></label>
+    <label>Situação<select id="editar-carrinho-ativo"><option value="true">Ativo</option><option value="false">Inativo</option></select></label>
+    <button type="submit" class="botao-principal">Salvar alterações</button>
+   </form>
+   <p id="aviso-edicao-carrinho" class="mensagem-operacao" role="status" aria-live="polite"></p>
+  </details>
+ </section>
+
+ <section class="bloco bloco-gestao" id="notebooks">
+  <div class="cabecalho-gestao"><div><h3>Notebooks</h3><p>O cadastro é individual; a retirada é feita pelo carrinho completo.</p></div><button type="button" class="botao-principal btn-novo" id="abrir-novo-equipamento" aria-expanded="false" aria-controls="novo-equipamento">+ Novo notebook</button></div>
+  <details id="novo-equipamento" class="painel-edicao" hidden><summary>Cadastrar notebook</summary>
+   <form id="form-equipamento" class="form-adm">
+    <label>Código de patrimônio<input name="codigo" required maxlength="60" placeholder="Código da escola"></label>
+    <label>Número de série<input name="numeroSerie" required maxlength="120"></label>
+    <label>Marca e modelo<input name="modelo" required maxlength="160"></label>
+    <label>Sala de referência<input name="sala" required maxlength="100"></label>
+    <label>Carrinho<select name="carrinhoId" id="novo-equip-carrinho"><option value="">Sem carrinho</option></select></label>
+    <button class="botao-principal" type="submit">Cadastrar</button>
+   </form>
+  </details>
+  <p id="aviso-equipamento" class="mensagem-operacao" role="status" aria-live="polite"></p>
+  <div class="filtros-inventario"><label for="busca-inventario">Pesquisar notebooks</label><input id="busca-inventario" type="search" placeholder="Código, série ou modelo"></div>
+  <div class="tabela-rolagem"><table class="tabela-estilizada tabela-gerenciamento"><thead><tr><th>NOTEBOOK</th><th>MODELO</th><th>CARRINHO</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="tabela-equipamentos-gestao"></tbody></table></div>
+  <details id="painel-editar-equipamento" class="painel-edicao" hidden><summary id="titulo-editar-equipamento">Gerenciar notebook</summary>
+   <form class="form-adm" id="form-editar-equipamento"><input type="hidden" id="editar-equipamento-id">
+    <label>Vincular ao carrinho<select id="editar-equipamento-carrinho"><option value="">Sem carrinho</option></select></label>
+    <label>Disponibilidade<select id="editar-equipamento-status"><option value="disponivel">Disponível</option><option value="manutencao">Manutenção</option><option value="indisponivel">Indisponível</option></select></label>
+    <button type="submit" class="botao-principal">Salvar alterações</button>
+   </form>
+   <p class="nota-discreta">Para disponibilizar um notebook, resolva primeiro os chamados pendentes. Carrinhos emprestados não podem ser alterados.</p>
+   <p id="aviso-edicao-equipamento" class="mensagem-operacao" role="status" aria-live="polite"></p>
+  </details>
+ </section>
+
+ <section class="bloco bloco-gestao" id="chamados"><div class="cabecalho-gestao"><div><h3>Chamados</h3><p>Incidentes registrados e acompanhamento da manutenção.</p></div><label class="filtro-compacto">Situação<select id="filtro-chamados"><option value="">Todos</option><option value="aberto">Abertos</option><option value="em_atendimento">Em atendimento</option><option value="resolvido">Resolvidos</option></select></label></div>
+  <p id="aviso-chamados" class="mensagem-operacao" role="status" aria-live="polite"></p><div class="colecao" id="lista-chamados"></div>
+ </section>
+ <section class="bloco bloco-gestao" id="suporte"><div class="cabecalho-gestao"><div><h3>Central de Ajuda</h3><p>Solicitações recebidas pelo suporte.</p></div></div>
+  <p id="aviso-suporte" class="mensagem-operacao" role="status" aria-live="polite"></p><div class="colecao" id="lista-suporte"></div>
+ </section>
+</main>
+<script src="scripts/api.js"></script><script src="scripts/gestao.js"></script>
+</body></html>

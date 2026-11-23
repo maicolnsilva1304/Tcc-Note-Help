@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0b111e;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: #111a2e;
+    width: 100%;
+    max-width: 650px;
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.header-line {
+    max-width: 80px;
+    height: auto;
+    object-fit: contain;
+}
+
+.header-text {
+    flex-shrink: 0;
+}
+
+h1.horizon-outline {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 15px;
+    font-size: 1.4rem;
+    color: #ffffff;
+    background: transparent;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease-in-out;
+    outline: none; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+.btn-inicio {
+    border-color: #0284c7;
+    background-color: rgba(2, 132, 199, 0.05);
+}
+
+.btn-inicio:hover {
+    background-color: #0284c7;
+    box-shadow: 0 0 15px rgba(2, 132, 199, 0.4);
+}
+
+.btn-inicio:active, 
+.btn-inicio:focus {
+    background-color: #0369a1;
+    border-color: #0369a1;
+    transform: scale(0.98);
+    outline: none; 
+}
+
+.btn-sair {
+    border-color: #1e293b;
+}
+
+.btn-sair:hover {
+    border-color: #64748b;
+    background-color: rgba(100, 116, 139, 0.1);
+}
+
+.btn-sair:active, 
+.btn-sair:focus {
+    background-color: #334155;
+    border-color: #475569;
+    transform: scale(0.98);
+    outline: none; 
+}

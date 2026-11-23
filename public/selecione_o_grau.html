@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon" href="imagem/logo_.png" type="image/x-icon">
+
+    <title>NotE-Help - Selecione o Grau</title>
+
+    <link rel="stylesheet" href="estilos/selecione_o_grau.css">
+    <link rel="stylesheet" href="estilos/adicionais.css">
+    <script src="scripts/api.js" defer></script>
+    <script src="scripts/selecione_o_grau.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <img
+            src="imagem/Linha-Esquerda.png"
+            alt=""
+            class="header-line"
+        >
+
+        <div class="header-text">
+            <h1 class="horizon-outline">Selecione o grau</h1>
+        </div>
+
+        <img
+            src="imagem/Linha-Direita.png"
+            alt=""
+            class="header-line"
+        >
+    </header>
+
+    <main class="conteudo-principal">
+        <div class="formulario-grau">
+
+            <h2 class="subtitulo-pagina">
+                3. Nível de Gravidade / Urgência
+            </h2>
+
+            <form
+                id="formulario-ocorrencia"
+                style="width: 100%; display: flex; flex-direction: column; align-items: center;"
+            >
+
+                <p id="resumo-gravidade" class="texto-dica" aria-live="polite"></p>
+                <div id="gravidade-comum" class="largura-total">
+                <!-- Nível de gravidade -->
+                <div class="gravidade-grid">
+
+                    <label class="grau-box">
+                        <input
+                            type="radio"
+                            name="gravidade"
+                            value="baixa"
+                            required
+                        >
+
+                        <span class="status-circulo verde"></span>
+
+                        <div class="grau-textos">
+                            <span class="grau-titulo">Baixa</span>
+                            <span class="grau-subtitulo">Não Afeta muito</span>
+                        </div>
+                    </label>
+
+                    <label class="grau-box">
+                        <input
+                            type="radio"
+                            name="gravidade"
+                            value="media"
+                            required
+                        >
+
+                        <span class="status-circulo amarelo"></span>
+
+                        <div class="grau-textos">
+                            <span class="grau-titulo">Média</span>
+                            <span class="grau-subtitulo">Afeta um pouco</span>
+                        </div>
+                    </label>
+
+                    <label class="grau-box">
+                        <input
+                            type="radio"
+                            name="gravidade"
+                            value="alta"
+                            required
+                        >
+
+                        <span class="status-circulo vermelho"></span>
+
+                        <div class="grau-textos">
+                            <span class="grau-titulo">Alta</span>
+                            <span class="grau-subtitulo">Afeta muito</span>
+                        </div>
+                    </label>
+
+                </div>
+
+                <!-- Descrição do problema -->
+                <div class="descricao-secao">
+
+                    <label for="txt-ocorrido">
+                        Descreva o ocorrido:
+                    </label>
+
+                    <div class="barra-pesquisa-container">
+
+                        <div class="input-wrapper">
+
+                            <img
+                                src="imagem/lupa.png"
+                                alt=""
+                                class="icone-lupa"
+                            >
+
+                            <input
+                                type="text"
+                                id="txt-ocorrido"
+                                name="descricao_ocorrido"
+                                required
+                                minlength="10"
+                                placeholder="Digite detalhes do problema..."
+                            >
+
+                        </div>
+
+                        <!-- Botão para selecionar foto -->
+                        <button
+                            type="button"
+                            class="btn-camera"
+                            id="btn-camera"
+                            title="Anexar ou tirar foto"
+                            aria-label="Anexar foto do computador com defeito"
+                        >
+                            <img
+                                src="imagem/Câmera.png"
+                                alt=""
+                                class="icone-img-camera"
+                            >
+                        </button>
+
+                    </div>
+
+                    <!-- Campo para selecionar imagem no computador -->
+                    <input
+                        type="file"
+                        id="foto-defeito"
+                        name="foto_defeito"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                    <!-- Campo para abrir a câmera em dispositivos compatíveis -->
+                    <input
+                        type="file"
+                        id="foto-camera"
+                        accept="image/*"
+                        capture="environment"
+                        hidden
+                    >
+
+                    <!-- Pré-visualização da foto selecionada -->
+                    <div id="preview-foto-container" hidden>
+
+                        <img
+                            id="preview-foto"
+                            alt="Pré-visualização da foto do computador com defeito"
+                        >
+
+                        <div class="acoes-foto">
+
+                            <span id="nome-foto"></span>
+
+                            <button
+                                type="button"
+                                id="trocar-foto"
+                            >
+                                Trocar foto
+                            </button>
+
+                            <button
+                                type="button"
+                                id="remover-foto"
+                            >
+                                Remover foto
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                </div>
+                <div id="gravidades-individuais" class="largura-total" hidden></div>
+                <!-- Próxima página -->
+                <p id="aviso-chamado" class="aviso-erro" role="alert" aria-live="polite"></p>
+                <button type="submit" class="btn-proximo">
+                    Próximo
+                </button>
+
+            </form>
+
+        </div>
+    </main>
+
+</body>
+</html>

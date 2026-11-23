@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="imagem/logo_.png" type="image/x-icon">
+    <title>NotE-Help - Selecione o Problema</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos/selecione_o_problema.css">
+    <link rel="stylesheet" href="estilos/adicionais.css">
+
+</head>
+<body>
+
+    <header>
+        <img src="imagem/Linha-Esquerda.png" alt="" class="header-line">
+        <div class="header-text">
+            <h1 class="horizon-outline">Selecione o problema</h1>
+        </div>
+        <img src="imagem/Linha-Direita.png" alt="" class="header-line">
+    </header>
+
+    <main>
+        <h2>2. Diagnóstico Visual e Periféricos</h2>
+        <div class="divider"></div>
+
+        <!-- ID adicionado ao formulário para gerenciamento do JavaScript -->
+        <form id="form-problemas">
+            <p id="resumo-diagnostico" class="texto-dica" aria-live="polite"></p>
+            <fieldset class="seletor-modo" id="modo-diagnostico">
+                <legend>Os notebooks apresentam o mesmo problema?</legend>
+                <label><input type="radio" name="modo" value="mesmo" checked> Sim, mesmo problema para todos</label>
+                <label><input type="radio" name="modo" value="diferentes"> Não, problemas diferentes</label>
+            </fieldset>
+            <div id="diagnostico-comum" class="largura-total">
+            <div class="problemas-grid">
+                
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="tela">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Tela Quebrada / Piscando</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="bateria">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Bateria não carrega / viciada</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="teclado">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Teclado / Trackpad Ruim</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="fonte">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Fonte Danificada</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="dobradica">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Dobradiça Quebrada / Torta</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="lentidao">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Lentidão / Memória cheia</span>
+                </label>
+
+                <label class="opcao-box">
+                    <input type="checkbox" name="problema" value="outros" id="chk-outros">
+                    <span class="custom-checkbox"></span>
+                    <span class="opcao-texto">Outros</span>
+                </label>
+            </div>
+
+            <div id="container-outros" class="campo-outros-escondido">
+      
+                <textarea name="descricao_outros" id="txt-outros" minlength="10" placeholder="Descreva detalhadamente o problema que está ocorrendo..."></textarea>
+            </div>
+
+            </div>
+            <div id="diagnosticos-individuais" class="largura-total" hidden></div>
+            <p id="aviso-problemas" class="aviso-erro" role="alert"></p>
+            <button type="submit" class="btn-proximo">Próximo</button>
+        </form>
+    </main>
+
+    <script src="scripts/api.js"></script>
+    <script src="scripts/etapa2.js"></script>
+</body>
+</html>

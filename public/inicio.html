@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotE-Help</title>
+    <link rel="stylesheet" href="estilos/inicio.css">
+    <link rel="stylesheet" href="estilos/adicionais.css">
+    <link rel="shortcut icon" href="imagem/logo_.png" type="image/x-icon">
+</head>
+<body>
+    <header>
+            <img src="imagem/Linha-Esquerda.png" alt="">
+        <div class="header-text">
+            <h1 class="horizon-outline">NOTE-HELP</h1>
+
+        </div>
+            <img src="imagem/Linha-Direita.png" alt="">
+
+    </header>
+
+        <main class="container-central">
+        <div class="card-login">
+            
+            <h2>Acesso ao Painel</h2>
+            <p class="subtitulo">Identificador de Máquinas com Defeito</p>
+
+            <form class="conteudo-login sem-perfil" id="form-login">
+                <div class="coluna-campos">
+                    <div class="grupo-input">
+                        <label for="identificacao">Identificação (e-mail):</label>
+                        <input type="email" id="identificacao" name="identificacao" placeholder="email@escola.com" autocomplete="username" required maxlength="190">
+                    </div>
+                    <div class="grupo-input">
+                        <label for="senha">Senha:</label>
+                        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn-entrar">Entrar</button>
+                    <p id="aviso-login" class="aviso-erro" role="alert" aria-live="polite"></p>
+                </div>
+                <div class="coluna-ajuda">
+                    <img src="imagem/Computador.png" alt="Ilustração de notebook" class="img-notebook">
+                    <p class="texto-ajuda">Precisa de ajuda? <a href="ajuda.html">Clique aqui</a></p>
+                </div>
+            </form>
+            <img src="imagem/Hexagono-fundo.png" alt="" class="img-hexagono">
+        </div>
+        
+    </main>
+
+
+</body>
+<script src="scripts/api.js"></script>
+<script src="scripts/login.js"></script>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOTE-HELP · Histórico de uso</title><link rel="icon" href="imagem/logo_.png">
+<link rel="stylesheet" href="estilos/home_professor.css"><link rel="stylesheet" href="estilos/adicionais.css"></head>
+<body><header><img src="imagem/Linha-Esquerda.png" alt=""><div class="header-text"><h1 class="horizon-outline">NOTE-HELP</h1></div><img src="imagem/Linha-Direita.png" alt=""></header>
+<nav class="barra-navegacao" aria-label="Menu principal"><span id="usuario-logado"></span><a href="home_professor.html">Painel</a><a href="historico.html" aria-current="page">Histórico de uso</a><a href="gestao.html" id="link-gestao" hidden>Gestão</a><button id="botao-sair" type="button">Sair</button></nav>
+<main class="pagina-adm"><h2>Histórico de uso dos computadores</h2>
+<p>Empréstimos e devoluções de carrinhos completos, incluindo o histórico individual anterior à atualização.</p>
+<div class="filtros-painel"><label>Pesquisar<input id="busca" type="search" placeholder="Notebook ou responsável"></label>
+<label>Período<select id="periodo"><option value="">Todo o período</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></label>
+<label>Status<select id="status"><option value="">Todos</option><option value="em_uso">Em uso</option><option value="finalizado">Finalizado</option></select></label>
+<label>Sala<select id="sala"><option value="">Todas as salas</option></select></label></div>
+<p class="aviso-erro" id="aviso" role="alert"></p>
+<div class="tabela-rolagem"><table class="tabela-estilizada"><thead><tr><th>EQUIPAMENTO</th><th>SALA</th><th>STATUS</th><th>ENTRADA</th><th>RESPONSÁVEL</th><th>SAÍDA</th></tr></thead><tbody id="historico-corpo"></tbody></table></div>
+</main><script src="scripts/api.js"></script><script src="scripts/historico.js"></script></body></html>

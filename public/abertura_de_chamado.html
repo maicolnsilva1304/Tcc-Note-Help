@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="imagem/logo_.png" type="image/x-icon">
+    <title>NotE-Help - Abertura de Chamado</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos/abertura_de_chamado.css">
+    <link rel="stylesheet" href="estilos/adicionais.css">
+</head>
+<body>
+
+    <header>
+        <img src="imagem/Linha-Esquerda.png" alt="" class="header-line">
+        <div class="header-text">
+            <h1 class="horizon-outline">Abertura de Chamado</h1>
+            <p class="header-subtitle">Registro Detalhado de Incidentes com Notebooks</p>
+        </div>
+        <img src="imagem/Linha-Direita.png" alt="" class="header-line">
+    </header>
+
+    <main>
+        <h2>1. Identificação do Equipamento</h2>
+        <div class="divider"></div>
+
+        <form id="form-identificacao">
+            <fieldset class="seletor-modo" aria-label="Quantidade de equipamentos">
+                <legend>Como deseja abrir o chamado?</legend>
+                <label><input type="radio" name="quantidade" value="um" checked> Um notebook</label>
+                <label><input type="radio" name="quantidade" value="varios"> Vários notebooks</label>
+            </fieldset>
+            <div class="form-grid" id="identificacao-individual">
+                
+                <div class="form-group">
+                    <label for="codigo">Código do notebook</label>
+                    <input type="text" id="codigo" name="codigo" placeholder="Código cadastrado" list="lista-codigos" maxlength="60" required>
+                </div>
+
+                <datalist id="lista-codigos"></datalist>
+                <div class="form-group">
+                    <label for="serie">Número de Série (S/N)</label>
+                    <input type="text" id="serie" name="serie" placeholder="Número de série oficial" maxlength="120" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="modelo">Marca / Modelo do Notebook</label>
+                    <div class="select-wrapper">
+                        <select id="modelo" name="modelo" required>
+                            <option value="" disabled selected>Selecione o modelo...</option>
+
+                        </select>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <section id="selecao-multipla" class="secao-varios" hidden aria-label="Selecionar múltiplos notebooks">
+                <div class="form-grid form-grid-filtros">
+                    <div class="form-group"><label for="filtro-carrinho">Carrinho</label>
+                        <select id="filtro-carrinho"><option value="">Todos os carrinhos</option></select></div>
+                    <div class="form-group"><label for="busca-lote">Pesquisar notebook</label>
+                        <input type="text" id="busca-lote" placeholder="Código ou série"></div>
+                </div>
+                <div class="linha-selecao"><span id="contador-selecionados">0 notebooks selecionados</span>
+                    <button class="botao-secundario" type="button" id="selecionar-visiveis">Selecionar todos os visíveis</button>
+                    <button class="botao-secundario" type="button" id="limpar-selecao">Limpar seleção</button></div>
+                <div id="lista-equipamentos" class="grade-equipamentos" aria-live="polite"></div>
+            </section>
+            <p id="ajuda-equipamento" class="texto-dica">Informe o código de um equipamento já cadastrado.</p>
+            <p id="aviso-identificacao" class="aviso-erro" role="alert"></p>
+            <button type="submit" class="btn-proximo">Próximo</button>
+        </form>
+    </main>
+
+    <script src="scripts/api.js"></script>
+    <script src="scripts/etapa1.js"></script>
+</body>
+</html>
