@@ -1,6 +1,5 @@
 {
   "name": "pc-help",
-<<<<<<< HEAD
   "version": "3.0.0",
   "description": "NotE-Help TCC: carrinhos, inventário individual, exclusão com histórico preservado e chamados em lote",
   "main": "server.js",
@@ -11,13 +10,6 @@
     "test": "node --test tests/*.test.js",
     "importar:equipamentos": "node scripts/importar-equipamentos.js",
     "importar:carrinhos": "node scripts/importar-carrinhos.js"
-=======
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
->>>>>>> 08de1857720885df90f6176afb3680454fa6c532
   },
   "repository": {
     "type": "git",
